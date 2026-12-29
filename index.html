@@ -82,6 +82,8 @@ h2{font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--muted);m
 .svc button:hover{border-color:var(--line2);border-top-color:var(--gold-ink);background:#fff}
 .svc button:active{transform:scale(.98)}
 .svc .nm{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.15;color:var(--gold-ink)}
+.svc button.foto .nm{min-height:44px;padding-right:52px}
+.svc button img{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:10px;object-fit:cover;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
 .svc .pr{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
 .svc .ds{font-size:12px;color:var(--muted);line-height:1.4}
 .svc button.lain{border:1px dashed var(--line2);background:transparent}
@@ -540,7 +542,7 @@ function vKasir() {
       <div class="stat"><span>QRIS</span><b>${rp(sum(t => t.bayar === 'QRIS'))}</b></div>
     </div>
     ${canInput ? `<section class="sec"><h2>Pilih layanan</h2>
-      <div class="svc">${layananAktif().map(l => `<button data-lay="${l.id}"><span class="nm">${esc(l.nama)}</span><span class="pr">${rp(l.harga)}</span><span class="ds">${esc(l.ket || '')}</span></button>`).join('')}
+      <div class="svc">${layananAktif().map(l => { const f = fotoLayanan(l); return `<button data-lay="${l.id}" class="${f && 'foto'}">${f}<span class="nm">${esc(l.nama)}</span><span class="pr">${rp(l.harga)}</span><span class="ds">${esc(l.ket || '')}</span></button>`; }).join('')}
         <button data-lay="__lain" class="lain"><span class="nm">Layanan lain</span><span class="pr">Harga manual</span><span class="ds">Untuk layanan yang tidak ada di daftar</span></button></div>
     </section>` : ''}
     <section class="sec"><div class="row between"><h2>Transaksi ${now ? 'hari ini' : 'tanggal ini'}</h2><span class="small muted">${tx.length} nota</span></div>
@@ -565,6 +567,11 @@ const fotoGagal = new Set();
 function avatar(nama) {
   const f = nama.toLowerCase().replace(/[^a-z0-9]/g, ''), ini = nama.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   return `<span class="ava"><span aria-hidden="true">${esc(ini)}</span>${!f || fotoGagal.has(f) ? '' : `<img src="img/kapster/${f}.webp" alt="Foto ${esc(nama)}" width="32" height="32" loading="lazy" decoding="async" onerror="fotoGagal.add('${f}');this.remove()">`}</span>`;
+}
+/* Foto layanan bawaan: img/layanan/<kids|basic|regular|premium>.webp. Layanan tambahan tampil tanpa foto. */
+function fotoLayanan(l) {
+  const f = l.id.replace('lay_', '');
+  return !DEF_LAYANAN.some(d => d.id === l.id) || fotoGagal.has(l.id) ? '' : `<img src="img/layanan/${f}.webp" alt="Ilustrasi ${esc(l.nama)}" width="48" height="48" loading="lazy" decoding="async" onerror="fotoGagal.add('${l.id}');this.parentNode.classList.remove('foto');this.remove()">`;
 }
 function kasirChips(sel, id = 'kchips', noAdd = false) {
   const ks = kapsterAktif();
