@@ -10,10 +10,10 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Kasir Naufal's Barber</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#1b1916">
+<meta name="theme-color" content="#f4f1ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
 /* Arah: meja kapster barber lawas — kayu gelap, kertas nota cream, kuningan.
    Chrome tenang; warna dan ukuran kuat hanya di tombol layanan dan angka "Seharusnya ada di laci".
@@ -77,7 +77,6 @@ h2{font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--muted);m
 .svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .svc button{position:relative;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:112px;
   transition:transform 150ms var(--ease),border-color 150ms var(--ease),background-color 150ms var(--ease)}
-.svc button:hover{border-color:var(--line2);border-top-color:var(--gold-ink);background:#fff}
 .svc button:active{transform:scale(.98)}
 .svc .nm{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.15;color:var(--gold-ink)}
 .svc .pr{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -89,7 +88,6 @@ h2{font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--muted);m
 /* list */
 .list{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .item{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%;transition:background-color 150ms var(--ease)}
-button.item:hover{background:#fff}
 .item:first-child{border-top:0}
 .item .main{flex:1;min-width:0}
 .item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -112,7 +110,6 @@ input.big{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 .ferr svg{width:16px;height:16px;margin-top:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:8px 16px;min-height:40px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-weight:500;font-size:14px;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
-.chip:hover{border-color:var(--gold-ink)}
 .chip.sel{background:var(--ink);color:var(--cream);border-color:var(--ink);font-weight:600}
 .chip.add{border-style:dashed;color:var(--muted);background:transparent}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--raised);border-radius:12px;padding:4px;gap:4px}
@@ -120,15 +117,10 @@ input.big{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 .seg button.sel{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(40,30,15,.12)}
 .btn{border:0;border-radius:12px;padding:14px 16px;min-height:48px;font-weight:600;font-size:15px;background:var(--ink);color:var(--cream);width:100%;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
   transition:background-color 150ms var(--ease),border-color 150ms var(--ease),opacity 150ms var(--ease)}
-.btn:hover{background:var(--ink2)}
 .btn.gold{background:var(--gold-ink);color:var(--paper)}
-.btn.gold:hover{background:#6a4f27}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
-.btn.ghost:hover{background:var(--paper)}
 .btn.danger{background:transparent;color:var(--bad);border:1px solid #e2bdb6}
-.btn.danger:hover{background:#fbefec}
 .btn.wa{background:#1f7a4d;color:#fff}
-.btn.wa:hover{background:#196a42}
 .btn.sm{padding:8px 12px;min-height:36px;font-size:13px;width:auto;border-radius:10px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -142,7 +134,6 @@ input.big{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 .sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sheet .hd h2{margin-bottom:4px}
 .x{border:0;background:var(--raised);width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink2);transition:background-color 150ms var(--ease)}
-.x:hover{background:var(--line2)}
 .ok-ic{color:var(--ok);display:inline-flex;vertical-align:-2px;margin-left:8px}
 .ok-ic svg{width:22px;height:22px}
 
@@ -192,10 +183,8 @@ nav.bot button.sel::before{content:"";position:absolute;top:0;left:30%;right:30%
 .scrollx{overflow-x:auto}
 .gear{border:1px solid #4a4238;background:transparent;color:#d9cfbd;width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none;transition:border-color 150ms var(--ease),color 150ms var(--ease)}
 .gear svg{width:18px;height:18px}
-.gear.sel,.gear:hover{color:var(--gold2);border-color:var(--gold)}
 .datebar{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:stretch}
 .datebar>button{border:1px solid var(--line);background:var(--paper);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color 150ms var(--ease)}
-.datebar>button:hover:not(:disabled){background:#fff}
 .datebar>button:disabled{opacity:.35;cursor:not-allowed}
 .datebar>button svg{width:20px;height:20px}
 .dlabel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-width:0}
@@ -204,6 +193,158 @@ nav.bot button.sel::before{content:"";position:absolute;top:0;left:30%;right:30%
 .dlabel small.past{color:var(--warn)}
 .dlabel input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0}
 .card.lock{border-color:#e4cfa6;background:#fbf3e2}
+
+.gear.sel{color:var(--gold2);border-color:var(--gold)}
+/* ===== Polish: material, kedalaman, respons sentuh ===== */
+:root{
+  --shadow-border:0 0 0 1px rgba(0,0,0,.07),0 1px 2px -1px rgba(0,0,0,.07),0 2px 4px 0 rgba(0,0,0,.04);
+  --shadow-border-hover:0 0 0 1px rgba(0,0,0,.10),0 1px 2px -1px rgba(0,0,0,.09),0 3px 8px 0 rgba(0,0,0,.06);
+}
+/* Header & nav: lapisan kaca gelap, konten mengalir di bawahnya */
+.top,nav.bot{background:rgba(27,25,22,.9);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+.top{border-bottom-color:rgba(255,255,255,.08)}
+nav.bot{border-top:1px solid rgba(255,255,255,.06)}
+@media (prefers-reduced-transparency:reduce){.top,nav.bot{background:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Kedalaman pakai bayangan tipis, garis hanya untuk struktur (input, pembatas, status) */
+.card,.stat,.list,.datebar>button,.dlabel,.svc button:not(.lain){border-color:transparent;box-shadow:var(--shadow-border)}
+.svc button:not(.lain){border-top:3px solid var(--gold)}
+.card.lock{border-color:#e4cfa6;box-shadow:none}
+.stat.hero{box-shadow:none}
+.card{border-radius:16px}
+.kv div.laci{border-radius:4px}
+.sheet,.scrim{overscroll-behavior:contain}
+/* Respons saat jari menyentuh, bukan saat dilepas */
+.btn,.chip,.seg button,.svc button,button.item,.x,.datebar>button,.gear,nav.bot button{transition-property:transform,background-color,border-color,color,box-shadow,opacity;transition-duration:120ms;transition-timing-function:var(--ease)}
+.btn:active:not(:disabled),.chip:active,.seg button:active,.svc button:active,.x:active,.datebar>button:active:not(:disabled),.gear:active{transform:scale(.97)}
+button.item:active{background:var(--raised)}
+nav.bot button:active svg{transform:scale(.9)}
+nav.bot button svg{transition:transform 120ms var(--ease)}
+/* Ikon mengikuti ketebalan teks di sebelahnya */
+svg.i,nav.bot button svg{stroke-width:2}
+.top .gear svg{stroke-width:1.75}
+/* Angka besar: tracking rapat */
+h1,.stat.hero b,.total b,.sum-top b,.kv div.laci span:last-child{letter-spacing:-.02em}
+h1{line-height:1.1}
+
+/* Ringkasan kasir: satu nota hitam, bukan lima kotak */
+.sum{position:relative;background:var(--ink);color:var(--cream);border-radius:16px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:16px}
+.sum::after{content:"";position:absolute;left:16px;right:16px;bottom:72px;border-top:2px dashed var(--gold);opacity:.4}
+.sum-top span{display:block;font-size:14px;font-weight:500;color:var(--gold2)}
+.sum-top b{display:block;font-size:40px;font-weight:600;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums}
+.sum-row{display:grid;grid-template-columns:auto 1fr 1fr;gap:16px;padding-top:12px}
+.sum-row span{display:block;font-size:12px;color:#bdb2a0}
+.sum-row b{display:block;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px}
+.kasirbar{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;background:var(--paper);border-radius:14px;box-shadow:var(--shadow-border)}
+.kasirbar .who{flex:1;min-width:0}
+.kasirbar .who span{display:block;font-size:12px;color:var(--muted)}
+.kasirbar .who b{display:block;font-size:16px;font-weight:600}
+.kasirbar .btn.sm{padding-left:14px;padding-right:16px}
+
+@media (hover:hover){
+  .svc button:hover{border-top-color:var(--gold-ink);background:#fff}
+  button.item:hover{background:#fff}
+  .chip:hover{border-color:var(--gold-ink)}
+  .btn:hover{background:var(--ink2)}
+  .btn.gold:hover{background:#6a4f27}
+  .btn.ghost:hover{background:var(--paper)}
+  .btn.danger:hover{background:#fbefec}
+  .btn.wa:hover{background:#196a42}
+  .x:hover{background:var(--line2)}
+  .datebar>button:hover:not(:disabled){background:#fff}
+  .gear:hover{color:var(--gold2);border-color:var(--gold)}
+  .card.lift:hover,.svc button:not(.lain):hover{box-shadow:var(--shadow-border-hover)}
+}
+
+/* ===== Gaya ref: permukaan putih lega, sudut besar, aksi hitam berbentuk kapsul, menu melayang ===== */
+:root{
+  --bg:#f4f1ec; --card:#ffffff; --track:#ebe6dd;
+  --f-body:"Plus Jakarta Sans","Manrope","Segoe UI",Roboto,sans-serif;
+  --shadow-soft:0 1px 2px rgba(30,22,10,.05),0 6px 20px rgba(30,22,10,.06);
+  --shadow-border:0 0 0 1px rgba(30,22,10,.05),0 1px 2px rgba(30,22,10,.05),0 6px 20px rgba(30,22,10,.05);
+  --shadow-border-hover:0 0 0 1px rgba(30,22,10,.08),0 2px 4px rgba(30,22,10,.06),0 10px 28px rgba(30,22,10,.08);
+}
+body{background:var(--bg)}
+body::before{background:var(--bg)}
+h1{font-family:var(--f-body);font-weight:700;font-size:26px}
+
+/* header terang */
+.top{background:rgba(244,241,236,.82);color:var(--ink);border-bottom:0;padding-block:12px 8px}
+.top .brand b{color:var(--ink);font-size:18px}
+.top .brand small{color:var(--muted)}
+.top img{width:44px;height:44px}
+.pill{border-color:var(--line2);color:var(--muted);background:var(--card);border-radius:999px;padding:6px 10px}
+.pill.on{border-color:#b9d6c1;color:var(--ok)}.pill.off{border-color:#e6bcb4;color:var(--bad)}.pill.loc{border-color:var(--line2);color:var(--gold-ink)}
+.gear{width:44px;height:44px;border-radius:999px;border:0;background:var(--card);color:var(--ink);box-shadow:var(--shadow-soft)}
+.gear.sel{color:var(--gold-ink);border:0}
+.top :focus-visible{outline-color:var(--gold-ink)}
+
+/* menu bawah melayang (label tetap ada supaya tidak bingung) */
+nav.bot{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:999px;border:0;
+  background:rgba(27,25,22,.92);box-shadow:0 10px 30px rgba(20,14,6,.28);max-width:536px;margin:0 auto}
+nav.bot .in{gap:2px}
+nav.bot button{min-height:52px;padding:6px 2px;border-radius:999px;color:#b3a894;gap:2px}
+nav.bot button.sel{background:rgba(255,255,255,.12);color:#fff}
+nav.bot button.sel::before{display:none}
+.app{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+
+/* kartu putih, sudut besar, bayangan lembut */
+.card,.stat,.list,.kasirbar{background:var(--card);border-radius:22px}
+.card{padding:20px}
+.stat{border-radius:20px;padding:14px 16px}
+.list{border-radius:22px}
+.item{padding:14px 18px}
+.card.lock{background:#fbf3e2}
+.sum,.stat.hero{border-radius:24px}
+.sum{padding:22px 20px 18px}
+.sum::after{left:20px;right:20px}
+.kasirbar{border-radius:20px;padding:12px 12px 12px 18px}
+
+/* tombol kapsul: aksi utama hitam */
+.btn{border-radius:999px;min-height:52px;font-size:16px}
+.btn.gold{background:var(--ink);color:var(--cream)}
+.btn.sm{border-radius:999px;min-height:40px;padding:8px 16px}
+.btn.ghost{background:var(--card);border-color:var(--line)}
+.x{border-radius:999px;background:var(--card);box-shadow:var(--shadow-soft);width:40px;height:40px}
+
+/* tanggal: tombol bulat + pil tengah */
+.datebar{grid-template-columns:48px 1fr 48px}
+.datebar>button{border-radius:999px;background:var(--card);height:48px;align-self:center}
+.dlabel{border-radius:999px;background:var(--card);padding:8px 16px}
+
+/* layanan: kartu putih dengan tombol tambah bulat */
+.svc{gap:12px}
+.svc button:not(.lain){background:var(--card);border:1px solid transparent;border-radius:22px;padding:18px 16px 16px;min-height:132px;padding-bottom:52px}
+.svc button:not(.lain)::after{content:"+";position:absolute;right:12px;bottom:12px;width:32px;height:32px;border-radius:999px;background:var(--ink);color:var(--cream);
+  display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;line-height:1}
+.svc .nm{font-family:var(--f-body);font-weight:700;font-size:17px;color:var(--ink)}
+.svc .pr{font-size:20px;font-weight:700;color:var(--gold-ink)}
+.svc button.lain{border-radius:22px;border-color:#cfc5b2}
+@media (hover:hover){.svc button:not(.lain):hover{background:#fff;border-color:transparent}}
+
+/* kapster: kapsul dengan inisial */
+.chip{border-radius:999px;min-height:44px;padding:6px 16px 6px 6px;display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line)}
+.chip.add{padding:6px 16px}
+.chip .av{width:32px;height:32px;border-radius:999px;background:var(--track);color:var(--gold-ink);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.chip.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.sel .av{background:var(--gold2);color:var(--ink)}
+#kat .chip,#ekat .chip{padding:8px 16px}
+
+/* pilihan bayar: kartu dengan lingkaran pilihan */
+.seg{background:var(--track);border-radius:999px;padding:4px}
+.seg button{border-radius:999px}
+.seg button.sel{background:var(--ink);color:#fff;box-shadow:none}
+.seg:has(button[data-b]){background:none;padding:0;gap:12px}
+.seg:has(button[data-b]) button{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:18px;min-height:64px;padding:12px 16px 12px 48px;text-align:left;color:var(--ink);font-weight:600}
+.seg:has(button[data-b]) button::before{content:"";position:absolute;left:16px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:999px;border:2px solid #b8ad99;box-sizing:border-box}
+.seg:has(button[data-b]) button.sel{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
+.seg:has(button[data-b]) button.sel::before{border:6px solid var(--ink)}
+
+/* form */
+input.in,textarea.in,select.in{border-radius:14px;border-color:var(--line);padding:14px}
+.sheet{background:var(--bg);border-radius:28px 28px 0 0;gap:18px}
+.total{border-radius:20px;padding:18px 20px}
+.tabs button{border-radius:999px;background:var(--card)}
+.kv div.laci{border-radius:8px}
 </style>
 </head>
 <body>
@@ -248,7 +389,7 @@ const ssGet = k => { try { return sessionStorage.getItem(k); } catch (e) { retur
 const ssSet = (k, v) => { try { sessionStorage.setItem(k, v); } catch (e) { } };
 
 function toast(msg, ms = 2200) {
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); t.textContent = msg;
   document.body.appendChild(t); setTimeout(() => t.remove(), ms);
 }
 
@@ -416,7 +557,7 @@ function shell() {
   document.getElementById('root').innerHTML = `
   <div class="app">
     <header class="top">
-      <img src="${LOGO}" alt="">
+      <img src="${LOGO}" alt="" width="44" height="44">
       <div class="brand"><b>${esc(ST().toko)}</b><small id="sub"></small></div>
       <span id="status" class="pill"></span>
       <button id="gear" class="gear" aria-label="Area owner: riwayat & pengaturan">${ICON.gear}</button>
@@ -526,13 +667,15 @@ function vKasir() {
     ${dateBar()}
     ${closed ? `<div class="card row between"><div><b>Kas ${now ? 'hari ini' : 'tanggal ini'} sudah ditutup</b><div class="small muted">oleh ${esc(kas.tutup.kasir)} · ${jam(kas.tutup.at)}</div></div><button class="btn sm ghost" id="goTutup">Lihat</button></div>` : !kas ? lockNote(tgl) : ''}
     ${!now && kas && !closed ? `<div class="card lock"><b>Kas tanggal ini belum ditutup</b><div class="small muted">Tutup lewat menu Tutup Kas supaya laporannya lengkap.</div></div>` : ''}
-    <div class="stats">
-      <div class="stat hero"><span>Pemasukan ${now ? 'hari ini' : fmtTglS(tgl)}</span><b>${rp(total)}</b></div>
-      <div class="stat"><span>Kepala</span><b>${ok.length}</b></div>
-      <div class="stat"><span>Kasir</span><b style="font-size:16px;padding-top:4px">${esc(now ? (S.kasir || '–') : (kas?.kasir || '–'))} ${now ? '<button class="btn sm ghost" id="gantiKasir" style="display:inline-flex;padding:3px 8px;font-size:11px;vertical-align:2px">Ganti</button>' : ''}</b></div>
-      <div class="stat"><span>Tunai</span><b>${rp(sum(t => t.bayar === 'Tunai'))}</b></div>
-      <div class="stat"><span>QRIS</span><b>${rp(sum(t => t.bayar === 'QRIS'))}</b></div>
+    <div class="sum">
+      <div class="sum-top"><span>Pemasukan ${now ? 'hari ini' : fmtTglS(tgl)}</span><b>${rp(total)}</b></div>
+      <div class="sum-row">
+        <div><span>Pelanggan</span><b>${ok.length}</b></div>
+        <div><span>Tunai</span><b>${rp(sum(t => t.bayar === 'Tunai'))}</b></div>
+        <div><span>QRIS</span><b>${rp(sum(t => t.bayar === 'QRIS'))}</b></div>
+      </div>
     </div>
+    <div class="kasirbar"><div class="who"><span>Kasir ${now ? 'sekarang' : 'hari itu'}</span><b>${esc(now ? (S.kasir || '–') : (kas?.kasir || '–'))}</b></div>${now ? '<button class="btn sm ghost" id="gantiKasir">Ganti kasir</button>' : ''}</div>
     ${canInput ? `<section class="sec"><h2>Pilih layanan</h2>
       <div class="svc">${layananAktif().map(l => `<button data-lay="${l.id}"><span class="nm">${esc(l.nama)}</span><span class="pr">${rp(l.harga)}</span><span class="ds">${esc(l.ket || '')}</span></button>`).join('')}
         <button data-lay="__lain" class="lain"><span class="nm">Layanan lain</span><span class="pr">Harga manual</span><span class="ds">Untuk layanan yang tidak ada di daftar</span></button></div>
@@ -556,7 +699,7 @@ function txRow(t) {
 
 function kasirChips(sel, id = 'kchips', noAdd = false) {
   const ks = kapsterAktif();
-  return `<div class="chips" id="${id}">${ks.map(k => `<button class="chip ${k.nama === sel ? 'sel' : ''}" data-k="${esc(k.nama)}">${esc(k.nama)}</button>`).join('')}${noAdd ? '' : '<button class="chip add" data-add="1">+ Tambah nama</button>'}</div>`;
+  return `<div class="chips" id="${id}">${ks.map(k => `<button class="chip ${k.nama === sel ? 'sel' : ''}" data-k="${esc(k.nama)}"><span class="av" aria-hidden="true">${esc(k.nama.trim().charAt(0).toUpperCase())}</span>${esc(k.nama)}</button>`).join('')}${noAdd ? '' : '<button class="chip add" data-add="1">+ Tambah nama</button>'}</div>`;
 }
 async function tambahKapster() {
   const n = await ask({ title: 'Tambah kapster', input: { label: 'Nama', ph: 'mis. Reza', required: 'Isi namanya dulu' }, ok: 'Simpan' });
@@ -1363,8 +1506,8 @@ function oAtur(el) {
     <div class="card sec"><h2>Layanan & harga</h2>
       <div id="lays" class="sec">${DB.list('layanan').sort((a, b) => (a.urut || 0) - (b.urut || 0)).map(l => `
         <div class="sec" style="gap:6px;padding-bottom:10px;border-bottom:1px dashed var(--line)">
-          <div class="settings-row"><input class="in" data-l="${l.id}" data-f="nama" value="${esc(l.nama)}"><input class="in num" data-l="${l.id}" data-f="harga" inputmode="numeric" value="${l.harga}"><button class="chip ${l.aktif ? 'sel' : ''}" data-tog="${l.id}">${l.aktif ? 'Aktif' : 'Off'}</button></div>
-          <input class="in" data-l="${l.id}" data-f="ket" value="${esc(l.ket || '')}" placeholder="Keterangan">
+          <div class="settings-row"><input class="in" data-l="${l.id}" data-f="nama" aria-label="Nama layanan" value="${esc(l.nama)}"><input class="in num" data-l="${l.id}" data-f="harga" inputmode="numeric" aria-label="Harga" value="${l.harga}"><button class="chip ${l.aktif ? 'sel' : ''}" data-tog="${l.id}">${l.aktif ? 'Aktif' : 'Off'}</button></div>
+          <input class="in" data-l="${l.id}" data-f="ket" value="${esc(l.ket || '')}" placeholder="Keterangan" aria-label="Keterangan layanan">
         </div>`).join('')}</div>
       <button class="btn ghost" id="addL">+ Tambah layanan</button>
     </div>
@@ -1382,10 +1525,10 @@ function oAtur(el) {
       <label class="f">Masuk daftar "lama tak datang" setelah (hari)<input class="in num" data-s="reminderDays" inputmode="numeric" value="${s.reminderDays}"></label>
     </div>
     <div class="card sec"><h2>Akun perangkat ini</h2><div class="hint">Akun: <b>${esc(MASUK.siapa() || 'belum masuk')}</b></div><button class="btn ghost" onclick="MASUK.siapa() ? MASUK.keluar() : MASUK.buka()">${MASUK.siapa() ? 'Keluar dari akun' : 'Masuk ke akun'}</button></div>
-    <div class="card sec"><h2>Password owner</h2><input class="in" id="np" type="password" placeholder="Password baru (min. 4 karakter)"><button class="btn ghost" id="savePw">Ganti password</button></div>
+    <div class="card sec"><h2>Password owner</h2><input class="in" id="np" type="password" autocomplete="new-password" aria-label="Password owner baru" placeholder="Password baru (min. 4 karakter)"><button class="btn ghost" id="savePw">Ganti password</button></div>
     <div class="card sec"><h2>Koneksi online (Supabase)</h2>
-      <label class="f">Project URL<input class="in" id="cu" value="${esc(DB.cfg.url)}" placeholder="https://xxxx.supabase.co"></label>
-      <label class="f">Publishable / anon key<input class="in" id="ck" value="${esc(DB.cfg.key)}" placeholder="sb_publishable_… atau eyJ…"></label>
+      <label class="f">Project URL<input class="in" id="cu" type="url" spellcheck="false" autocapitalize="off" value="${esc(DB.cfg.url)}" placeholder="https://xxxx.supabase.co"></label>
+      <label class="f">Publishable / anon key<input class="in" id="ck" spellcheck="false" autocapitalize="off" value="${esc(DB.cfg.key)}" placeholder="sb_publishable_… atau eyJ…"></label>
       <div class="hint">Status: <b>${DB.status === 'on' ? 'Terhubung' : DB.status === 'local' ? 'Mode lokal (data hanya di HP ini)' : 'Belum tersambung'}</b>${DB.lastErr && DB.status === 'off' ? '<br>Error terakhir: ' + esc(DB.lastErr) : ''}${Object.keys(DB.pending).length ? '<br>' + Object.keys(DB.pending).length + ' data menunggu dikirim.' : ''}</div>
       <button class="btn" id="saveC">Simpan & sambungkan</button>
       <div class="hint">Isi koneksi yang sama di setiap HP (kasir dan owner) supaya datanya sinkron. Data lokal yang sudah ada ikut dikirim saat tersambung.</div>
