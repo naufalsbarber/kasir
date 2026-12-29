@@ -15,156 +15,195 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap">
 <style>
-/* Layout: single phone column — dark brand header, cream work surface, fixed bottom nav. Brand = pricelist (ink, cream, gold). */
+/* Arah: meja kapster barber lawas — kayu gelap, kertas nota cream, kuningan.
+   Chrome tenang; warna dan ukuran kuat hanya di tombol layanan dan angka "Seharusnya ada di laci".
+   Signature: garis sobekan nota (putus-putus emas) di atas setiap total.
+   Grid 4px. Emas terang (--gold) hanya untuk garis/aksen non-teks; teks emas pakai --gold-ink (≥5:1). */
 :root{
-  --ink:#1b1916; --ink2:#2a2621; --cream:#f3eee1; --paper:#fbf8f0; --line:#e2d9c6;
-  --gold:#a8895a; --gold2:#c9ad7c; --muted:#7c7365; --ok:#3f7a52; --bad:#b4483b; --warn:#b07a2a;
-  --qris:#3b5f8a;
+  --ink:#1b1916; --ink2:#2a2621; --cream:#f3eee1; --paper:#fbf8f0; --raised:#ece5d6; --line:#e2d9c6; --line2:#d6ccb8;
+  --gold:#a8895a; --gold2:#c9ad7c; --gold-ink:#7a5c2e;
+  --muted:#675f52; --ok:#2f6b42; --bad:#a23c30; --warn:#8a5d18; --qris:#3b5f8a;
   --f-display:"Josefin Sans","Futura","Century Gothic",sans-serif;
   --f-body:"Manrope","Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(0.22,1,0.36,1);
   color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:15px;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:2px solid var(--gold-ink);outline-offset:2px}
+.top :focus-visible,nav.bot :focus-visible,.total :focus-visible{outline-color:var(--gold2)}
+::placeholder{color:#8a8172;opacity:1}
 .num{font-variant-numeric:tabular-nums}
-.app{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+svg.i{width:18px;height:18px;flex:none;stroke-width:1.5}
+.app{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ink);color:var(--cream);
-  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;align-items:center;gap:12px;border-bottom:1px solid #3a342c}
-.top img{width:44px;height:44px;object-fit:contain}
+.top img{width:40px;height:40px;object-fit:contain}
 .top .brand{flex:1;min-width:0}
-.top .brand b{display:block;font-family:var(--f-display);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
+.top .brand b{display:block;font-family:var(--f-display);font-weight:600;font-size:17px;line-height:1.2}
 .top .brand small{display:block;color:var(--gold2);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pill{font-size:11px;padding:4px 9px;border-radius:99px;border:1px solid #4a4238;color:#d9cfbd;white-space:nowrap}
+.pill{font-size:12px;padding:4px 8px;border-radius:8px;border:1px solid #4a4238;color:#d9cfbd;white-space:nowrap}
 .pill.on{border-color:#4f7d5c;color:#9fd1ad}.pill.off{border-color:#8a4a3f;color:#f0a99d}.pill.loc{border-color:#6b5a3b;color:var(--gold2)}
 
-main{padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
-h2{font-family:var(--f-display);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:var(--muted);margin:0}
-h1{font-family:var(--f-display);font-weight:600;font-size:22px;margin:0;text-wrap:balance}
-.sec{display:flex;flex-direction:column;gap:10px}
-.row{display:flex;gap:10px;align-items:center}
+main{padding-block:16px 24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--f-display);font-weight:600;font-size:24px;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--muted);margin:0}
+.sec{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:12px;align-items:center}
 .between{justify-content:space-between}
 .muted{color:var(--muted)}
-.small{font-size:12.5px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.small{font-size:13px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
 
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.stat>span:first-child{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-family:var(--f-display)}
-.stat b{display:block;font-size:20px;margin-top:2px;font-variant-numeric:tabular-nums}
-.stat.hero{grid-column:1/-1;background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.stat>span:first-child{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.stat b{display:block;font-size:20px;font-weight:600;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat.hero{grid-column:1/-1;background:var(--ink);color:var(--cream);border-color:var(--ink);padding:16px}
 .stat.hero>span:first-child{color:var(--gold2)}
-.stat .d{display:block;font-size:12px;margin-top:2px}
-.stat.hero b{font-size:28px}
+.stat .d{display:flex;align-items:center;gap:4px;font-size:12px;margin-top:4px}
+.stat .d svg{width:14px;height:14px}
+.stat.hero b{font-size:32px;letter-spacing:-.01em}
 
-/* service buttons */
-.svc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.svc button{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 14px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:104px;transition:transform .08s,border-color .15s}
-.svc button:active{transform:scale(.97);border-color:var(--gold)}
-.svc .nm{font-family:var(--f-display);font-weight:600;font-size:18px;color:var(--gold)}
-.svc .pr{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
-.svc .ds{font-size:11px;color:var(--muted);line-height:1.35}
+/* tombol layanan — momen utama */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.svc button{position:relative;background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:4px;min-height:112px;
+  transition:transform 150ms var(--ease),border-color 150ms var(--ease),background-color 150ms var(--ease)}
+.svc button:hover{border-color:var(--line2);border-top-color:var(--gold-ink);background:#fff}
+.svc button:active{transform:scale(.98)}
+.svc .nm{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.15;color:var(--gold-ink)}
+.svc .pr{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.svc .ds{font-size:12px;color:var(--muted);line-height:1.4}
+.svc button.lain{border:1px dashed var(--line2);background:transparent}
+.svc button.lain .nm{color:var(--ink)}
+.svc button.lain .pr{font-size:14px;color:var(--muted);font-weight:500}
 
 /* list */
 .list{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.item{display:flex;gap:10px;align-items:center;padding:11px 14px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%}
+.item{display:flex;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%;transition:background-color 150ms var(--ease)}
+button.item:hover{background:#fff}
 .item:first-child{border-top:0}
 .item .main{flex:1;min-width:0}
 .item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item .s{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.item .s{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .v{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .item.void .t,.item.void .v{text-decoration:line-through;color:var(--muted)}
-.empty{padding:18px 14px;color:var(--muted);font-size:13.5px;text-align:center}
-.tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:6px;vertical-align:1px}
-.tag.tunai{background:#e9e1cc;color:#6b5a3b}.tag.qris{background:#dde6f0;color:var(--qris)}.tag.void{background:#f2dcd8;color:var(--bad)}.tag.gold{background:var(--ink);color:var(--gold2)}
+.empty{padding:20px 16px;color:var(--muted);font-size:14px;text-align:center}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;vertical-align:1px}
+.tag.tunai{background:#e9e1cc;color:#5e4f33}.tag.qris{background:#dde6f0;color:var(--qris)}.tag.void{background:#f2dcd8;color:var(--bad)}.tag.gold{background:var(--ink);color:var(--gold2)}
 
 /* forms */
-label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);font-family:var(--f-display);letter-spacing:.06em;text-transform:uppercase}
-input.in,select.in,textarea.in{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--f-body);font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink)}
-textarea.in{min-height:84px;resize:vertical}
-input.big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+label.f{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:var(--ink2)}
+input.in,select.in,textarea.in{width:100%;padding:12px;border:1px solid var(--line2);border-radius:10px;background:#fff;font-family:var(--f-body);font-size:16px;font-weight:400;color:var(--ink);transition:border-color 150ms var(--ease)}
+input.in:focus,textarea.in:focus{border-color:var(--gold-ink);outline:none;box-shadow:0 0 0 3px rgba(122,92,46,.18)}
+textarea.in{min-height:88px;resize:vertical}
+input.big{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.has-err input.in,.has-err textarea.in,input.in[aria-invalid="true"]{border-color:var(--bad)}
+.chips.has-err,.seg.has-err,.sig.has-err{outline:2px solid var(--bad);outline-offset:4px;border-radius:12px}
+.ferr{display:flex;gap:8px;align-items:flex-start;color:var(--bad);font-size:13px;font-weight:500;margin-top:-4px}
+.ferr svg{width:16px;height:16px;margin-top:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:#fff;font-weight:600;font-size:14px}
-.chip.sel{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.chip{padding:8px 16px;min-height:40px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-weight:500;font-size:14px;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
+.chip:hover{border-color:var(--gold-ink)}
+.chip.sel{background:var(--ink);color:var(--cream);border-color:var(--ink);font-weight:600}
 .chip.add{border-style:dashed;color:var(--muted);background:transparent}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#e8e0cf;border-radius:12px;padding:4px;gap:4px}
-.seg button{border:0;background:transparent;padding:10px 6px;border-radius:9px;font-weight:700;font-size:14px;color:var(--muted)}
-.seg button.sel{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(40,30,15,.12)}
-.btn{border:0;border-radius:12px;padding:14px 16px;font-weight:700;font-size:15px;background:var(--ink);color:var(--cream);width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn.gold{background:var(--gold);color:#fff}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.danger{background:transparent;color:var(--bad);border:1px solid #e7c6c0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--raised);border-radius:12px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:10px 8px;min-height:44px;border-radius:8px;font-weight:500;font-size:15px;color:var(--muted);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.seg button.sel{background:var(--paper);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(40,30,15,.12)}
+.btn{border:0;border-radius:12px;padding:14px 16px;min-height:48px;font-weight:600;font-size:15px;background:var(--ink);color:var(--cream);width:100%;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+  transition:background-color 150ms var(--ease),border-color 150ms var(--ease),opacity 150ms var(--ease)}
+.btn:hover{background:var(--ink2)}
+.btn.gold{background:var(--gold-ink);color:var(--paper)}
+.btn.gold:hover{background:#6a4f27}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.ghost:hover{background:var(--paper)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid #e2bdb6}
+.btn.danger:hover{background:#fbefec}
 .btn.wa{background:#1f7a4d;color:#fff}
-.btn.sm{padding:9px 12px;font-size:13px;width:auto;border-radius:10px}
-.btn:disabled{opacity:.45}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn.wa:hover{background:#196a42}
+.btn.sm{padding:8px 12px;min-height:36px;font-size:13px;width:auto;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* sheet */
-.scrim{position:fixed;inset:0;background:rgba(20,16,12,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
-.sheet{background:var(--cream);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:18px 18px 0 0;
-  padding-block:8px calc(18px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  display:flex;flex-direction:column;gap:14px;animation:up .2s ease-out}
-.sheet .grab{width:42px;height:4px;border-radius:4px;background:#cfc4ae;margin:4px auto 0}
-.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.x{border:0;background:#e8e0cf;width:34px;height:34px;border-radius:99px;font-size:18px;line-height:1}
-.total{display:flex;justify-content:space-between;align-items:baseline;padding:14px;background:var(--ink);color:var(--cream);border-radius:12px}
-.total b{font-size:26px;font-variant-numeric:tabular-nums}
-.total span{color:var(--gold2);font-family:var(--f-display);letter-spacing:.08em;text-transform:uppercase;font-size:12px}
-@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.scrim{position:fixed;inset:0;background:rgba(20,16,12,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fade 200ms var(--ease)}
+.sheet{background:var(--cream);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;
+  padding-block:8px calc(20px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:16px;animation:up 300ms var(--ease)}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:var(--line2);margin:4px auto 0}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sheet .hd h2{margin-bottom:4px}
+.x{border:0;background:var(--raised);width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink2);transition:background-color 150ms var(--ease)}
+.x:hover{background:var(--line2)}
+.ok-ic{color:var(--ok);display:inline-flex;vertical-align:-2px;margin-left:8px}
+.ok-ic svg{width:22px;height:22px}
+
+/* total = sobekan nota */
+.total{position:relative;display:flex;justify-content:space-between;align-items:baseline;padding:16px;background:var(--ink);color:var(--cream);border-radius:12px}
+.total::before{content:"";position:absolute;left:16px;right:16px;top:6px;border-top:2px dashed var(--gold);opacity:.55}
+.total b{font-size:28px;font-weight:600;font-variant-numeric:tabular-nums}
+.total span{color:var(--gold2);font-size:14px;font-weight:500}
+@keyframes up{from{transform:translateY(32px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes fade{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){.scrim,.sheet{animation:none}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 
 /* nav */
 nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--ink);display:flex;justify-content:center;
   padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
 nav.bot .in{display:grid;grid-template-columns:repeat(5,1fr);width:100%;max-width:560px}
-nav.bot button{border:0;background:transparent;color:#a39886;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;letter-spacing:.02em}
-nav.bot button svg{width:22px;height:22px}
-nav.bot button.sel{color:var(--gold2)}
+nav.bot button{position:relative;border:0;background:transparent;color:#a39886;padding:8px 2px 12px;min-height:56px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:500;transition:color 150ms var(--ease)}
+nav.bot button svg{width:22px;height:22px;stroke-width:1.5}
+nav.bot button.sel{color:var(--gold2);font-weight:600}
+nav.bot button.sel::before{content:"";position:absolute;top:0;left:30%;right:30%;height:2px;border-radius:0 0 2px 2px;background:var(--gold2)}
 
 .kv{display:flex;flex-direction:column}
-.kv div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px dashed var(--line2);font-variant-numeric:tabular-nums}
 .kv div:first-child{border-top:0}
-.kv div.strong{font-weight:800}
-.sig{width:100%;height:150px;background:#fff;border:1px dashed #c9bda5;border-radius:12px;touch-action:none;display:block}
-.toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:11px 16px;border-radius:12px;z-index:40;font-size:14px;max-width:90%;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.kv div b{font-weight:600}
+.kv div.strong{font-weight:600}
+/* momen kedua: uang yang seharusnya ada di laci */
+.kv div.laci{position:relative;margin:8px -4px 4px;padding:20px 12px 12px;border:0;border-radius:10px;background:var(--ink);color:var(--cream);align-items:baseline}
+.kv div.laci::before{content:"";position:absolute;left:12px;right:12px;top:6px;border-top:2px dashed var(--gold);opacity:.55}
+.kv div.laci span:first-child{color:var(--gold2);font-weight:500;font-size:14px}
+.kv div.laci span:last-child{font-size:24px;font-weight:600}
+.kv div.laci + div{border-top:0}
+.sig{width:100%;height:150px;background:#fff;border:1px dashed var(--line2);border-radius:12px;touch-action:none;display:block}
+.toast{position:fixed;left:50%;top:calc(76px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:12px 16px;border-radius:12px;z-index:40;font-size:14px;max-width:90%;box-shadow:0 6px 20px rgba(0,0,0,.25);animation:fade 200ms var(--ease)}
 .report-img{width:100%;border-radius:12px;border:1px solid var(--line);background:#fff}
-.tabs{display:flex;gap:6px;overflow-x:auto}
-.tabs button{border:1px solid var(--line);background:var(--paper);padding:8px 14px;border-radius:99px;font-weight:700;font-size:13px;white-space:nowrap}
+.tabs{display:flex;gap:8px;overflow-x:auto}
+.tabs button{border:1px solid var(--line2);background:var(--paper);padding:8px 16px;border-radius:10px;font-weight:500;font-size:14px;white-space:nowrap}
 .tabs button.sel{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.hint{font-size:12.5px;color:var(--muted);line-height:1.5}
-.badge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--bad);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.hint{font-size:13px;color:var(--muted);line-height:1.5}
+.badge{font-size:13px;font-weight:600;color:var(--bad);margin-left:4px}
 .settings-row{display:grid;grid-template-columns:1fr 96px auto;gap:8px;align-items:center}
 .settings-row input{padding:10px}
 .tbl{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-.tbl th{text-align:left;font-family:var(--f-display);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 4px;border-bottom:1px solid var(--line)}
-.tbl td{padding:7px 4px;border-bottom:1px dashed var(--line)}
+.tbl th{text-align:left;font-size:12px;font-weight:500;color:var(--muted);padding:8px 4px;border-bottom:1px solid var(--line2)}
+.tbl td{padding:8px 4px;border-bottom:1px dashed var(--line)}
 .tbl td.r,.tbl th.r{text-align:right}
 .scrollx{overflow-x:auto}
-.gear{border:1px solid #4a4238;background:transparent;color:#d9cfbd;width:34px;height:34px;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.gear{border:1px solid #4a4238;background:transparent;color:#d9cfbd;width:36px;height:36px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none;transition:border-color 150ms var(--ease),color 150ms var(--ease)}
 .gear svg{width:18px;height:18px}
-.gear.sel{color:var(--gold2);border-color:var(--gold)}
+.gear.sel,.gear:hover{color:var(--gold2);border-color:var(--gold)}
 .datebar{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:stretch}
-.datebar>button{border:1px solid var(--line);background:var(--paper);border-radius:12px;font-size:24px;line-height:1;color:var(--ink)}
-.datebar>button:disabled{opacity:.35}
-.dlabel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:7px 10px;cursor:pointer;min-width:0}
-.dlabel b{font-size:15px;white-space:nowrap}
-.dlabel small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ok);font-family:var(--f-display)}
+.datebar>button{border:1px solid var(--line);background:var(--paper);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color 150ms var(--ease)}
+.datebar>button:hover:not(:disabled){background:#fff}
+.datebar>button:disabled{opacity:.35;cursor:not-allowed}
+.datebar>button svg{width:20px;height:20px}
+.dlabel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;min-width:0}
+.dlabel b{font-size:15px;font-weight:600;white-space:nowrap}
+.dlabel small{font-size:12px;font-weight:600;color:var(--ok)}
 .dlabel small.past{color:var(--warn)}
 .dlabel input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0}
 .card.lock{border-color:#e4cfa6;background:#fbf3e2}
-.svc button.lain{border-style:dashed;background:transparent}
-.svc button.lain .nm{color:var(--ink)}
-.svc button.lain .pr{font-size:14px;color:var(--muted);font-weight:700}
-
 </style>
 </head>
 <body>
@@ -356,6 +395,14 @@ const tjam = t => t.jamPerkiraan ? '–' : jam(t.at);   // data kertas tanpa jam
 const S = { date: today(), followToday: true, tab: 'kasir', kasir: lsGet('nb_kasir', ''), owner: ssGet('nb_owner') === '1', ownerTab: 'atur', lapTab: 'harian', pelFilter: 'semua', pelQ: '', repMonth: today().slice(0, 7) };
 
 const ICON = {
+  x: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  check: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  refresh: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/></svg>',
+  chevL: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  chevR: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+  up: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  down: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>',
+  alert: '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>',
   kasir: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>',
   pengeluaran: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
   pelanggan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.6 3 5.2"/></svg>',
@@ -398,6 +445,23 @@ function openSheet(html, onMount, { locked = false } = {}) {
   return w.querySelector('.sheet');
 }
 function closeSheet() { $('#scrim')?.remove(); }
+/* Error ditampilkan tepat di bawah kolom yang salah, lengkap dengan cara memperbaikinya */
+function fieldErr(el, msg) {
+  if (typeof el === 'string') el = document.querySelector(el);
+  if (!el) { toast(msg); return; }
+  const host = el.closest('label.f') || el;
+  const old = host.nextElementSibling; if (old && old.classList.contains('ferr')) old.remove();
+  const d = document.createElement('div'); d.className = 'ferr'; d.setAttribute('role', 'alert');
+  d.innerHTML = ICON.alert + '<span></span>'; d.lastChild.textContent = msg;
+  host.after(d); host.classList.add('has-err');
+  const isField = el.matches('input,textarea');
+  if (isField) el.setAttribute('aria-invalid', 'true');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  host.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  if (isField) el.focus({ preventScroll: true });
+  const clear = () => { d.remove(); host.classList.remove('has-err'); el.removeAttribute('aria-invalid'); };
+  el.addEventListener(isField ? 'input' : 'click', clear, { once: true });
+}
 function ask({ title, body = '', input = null, ok = 'OK', danger = false, cancel = 'Batal' }) {
   return new Promise(res => {
     const sh = openSheet(`<div class="hd"><h1>${esc(title)}</h1></div>
@@ -409,7 +473,7 @@ function ask({ title, body = '', input = null, ok = 'OK', danger = false, cancel
     sh.querySelector('#askOk').onclick = () => {
       if (!input) return fin(true);
       const v = sh.querySelector('#askIn').value.trim();
-      if (input.required && !v) { toast(input.required); return; }
+      if (input.required && !v) { fieldErr(sh.querySelector('#askIn'), input.required); return; }
       fin(v);
     };
     setTimeout(() => sh.querySelector('#askIn')?.focus(), 250);
@@ -426,10 +490,10 @@ function dateBar() {
   const t = isToday(), d = new Date(S.date + 'T00:00:00');
   const rel = t ? 'Hari ini' : S.date === addDays(today(), -1) ? 'Kemarin' : daysBetween(S.date, today()) + ' hari lalu';
   return `<div class="datebar">
-    <button id="dPrev" aria-label="Hari sebelumnya">‹</button>
+    <button id="dPrev" aria-label="Hari sebelumnya">${ICON.chevL}</button>
     <label class="dlabel"><b>${HARI[d.getDay()]}, ${fmtTglS(S.date)}</b><small class="${t ? '' : 'past'}">${rel}</small>
       <input id="dIn" type="date" value="${S.date}" max="${today()}" aria-label="Pilih tanggal"></label>
-    <button id="dNext" aria-label="Hari berikutnya" ${t ? 'disabled' : ''}>›</button>
+    <button id="dNext" aria-label="Hari berikutnya" ${t ? 'disabled' : ''}>${ICON.chevR}</button>
   </div>${t ? '' : '<button class="btn ghost sm" id="dToday" style="width:100%">Kembali ke hari ini</button>'}`;
 }
 async function setDate(d) {
@@ -532,10 +596,10 @@ function vBukaKas(m) {
     bindChips(m, 'kchips', (n) => { if (n) sel = n; draw(); });
     bindDateBar(); moneyInput($('#modal'));
     $('#bukaBtn').onclick = () => {
-      if (!sel) return toast('Pilih kasir dulu');
+      if (!sel) return fieldErr('#kchips', 'Pilih nama kasir yang pegang HP sekarang');
       const tgl = today();
       DB.put('kas', { id: 'kas_' + tgl, tgl, kasir: sel, modal: parseNum($('#modal').value), bukaAt: nowISO(), tutup: null, log: [] }, tgl);
-      S.kasir = sel; lsSet('nb_kasir', sel); toast('Kas dibuka. Selamat bekerja!'); render();
+      S.kasir = sel; lsSet('nb_kasir', sel); toast('Kas dibuka'); render();
     };
   };
   draw();
@@ -546,7 +610,7 @@ function moneyInput(el) {
 }
 function pilihKasir() {
   let sel = S.kasir;
-  const sh = openSheet(`<div class="hd"><h1>Ganti kasir</h1><button class="x" id="cx">×</button></div><div id="kc"></div><button class="btn" id="ok">Simpan</button>`);
+  const sh = openSheet(`<div class="hd"><h1>Ganti kasir</h1><button class="x" id="cx" aria-label="Tutup">${ICON.x}</button></div><div id="kc"></div><button class="btn" id="ok">Simpan</button>`);
   const draw = () => { sh.querySelector('#kc').innerHTML = kasirChips(sel); bindChips(sh, 'kchips', n => { if (n) sel = n; draw(); }); };
   draw();
   sh.querySelector('#cx').onclick = closeSheet;
@@ -564,7 +628,7 @@ function openTx(lay) {
     const hits = q.length >= 2 ? DB.list('pelanggan').filter(p => p.nama.toLowerCase().includes(q) || (qd.length >= 3 && (p.wa || '').includes(qd.replace(/^0/, '')))).slice(0, 5) : [];
     sh.querySelector('#txb').innerHTML = `
       <div class="sec">
-      <div class="hd"><div><h2>Transaksi baru</h2><h1>${lay.manual ? 'Layanan lain' : esc(lay.nama) + ' · ' + rp(lay.harga)}</h1></div><button class="x" id="cx">×</button></div>
+      <div class="hd"><div><h2>Transaksi baru</h2><h1>${lay.manual ? 'Layanan lain' : esc(lay.nama) + ' · ' + rp(lay.harga)}</h1></div><button class="x" id="cx" aria-label="Tutup">${ICON.x}</button></div>
       ${lay.manual ? `<div class="card sec lock" style="gap:8px">
         <label class="f">Nama layanan<input id="mn" class="in" placeholder="mis. Cukur jenggot, Cat rambut" value="${esc(lay.nama)}"></label>
         <label class="f">Harga<input id="mh" class="in big" inputmode="numeric" placeholder="0" value="${lay.harga ? lay.harga.toLocaleString('id-ID') : ''}"></label>
@@ -572,7 +636,7 @@ function openTx(lay) {
       <label class="f">Kapster</label>${kasirChips(T.kapster, 'kapchips')}
       <label class="f">Pembayaran</label>
       <div class="seg"><button data-b="Tunai" class="${T.bayar === 'Tunai' ? 'sel' : ''}">Tunai</button><button data-b="QRIS" class="${T.bayar === 'QRIS' ? 'sel' : ''}">QRIS</button></div>
-      <label class="f">Pelanggan <span style="text-transform:none;letter-spacing:0">(opsional)</span></label>
+      <label class="f"><span>Pelanggan <span class="muted" style="font-weight:400">(opsional)</span></span></label>
       ${T.pel ? `<div class="card row between" style="padding:10px 12px"><div><b>${esc(T.pel.nama)}</b><div class="small muted">${showWA(T.pel.wa) || 'tanpa WA'} · ${T.pel.visits || 0}× datang</div></div><button class="btn sm ghost" id="pelX">Ganti</button></div>` : `
         <input id="pq" class="in" placeholder="Cari nama / no WA pelanggan lama" value="${esc(T.q)}" autocomplete="off">
         ${hits.length ? `<div class="list">${hits.map(p => `<button class="item" data-p="${p.id}"><div class="main"><div class="t">${esc(p.nama)}</div><div class="s">${showWA(p.wa) || 'tanpa WA'} · terakhir ${p.lastVisit ? fmtTglS(p.lastVisit) : '-'}</div></div></button>`).join('')}</div>` : ''}
@@ -608,16 +672,16 @@ function openTx(lay) {
 function saveTx(T) {
   if (T.lay.manual) {
     T.lay.nama = T.lay.nama.trim();
-    if (!T.lay.nama) return toast('Isi nama layanannya');
-    if (!T.lay.harga) return toast('Isi harga layanannya');
+    if (!T.lay.nama) return fieldErr('#scrim #mn', 'Isi nama layanannya, mis. Cukur jenggot');
+    if (!T.lay.harga) return fieldErr('#scrim #mh', 'Isi harganya, mis. 10.000');
   }
-  if (!T.kapster) return toast('Pilih kapster dulu');
-  if (!T.bayar) return toast('Pilih metode pembayaran: Tunai atau QRIS');
-  if (T.diskon && !T.ket.trim()) return toast('Isi keterangan promo');
+  if (!T.kapster) return fieldErr('#scrim #kapchips', 'Pilih kapster yang mencukur pelanggan ini');
+  if (!T.bayar) return fieldErr('#scrim .seg', 'Pilih Tunai atau QRIS sesuai cara pelanggan membayar');
+  if (T.diskon && !T.ket.trim()) return fieldErr('#scrim #dkk', 'Tulis alasan potongannya, mis. Pelajar');
   let pel = T.pel;
   if (!pel && T.baru.nama.trim()) {
     const wa = normWA(T.baru.wa);
-    if (T.baru.wa && wa.length < 10) return toast('Nomor WA belum lengkap');
+    if (T.baru.wa && wa.length < 10) return fieldErr('#scrim #bw', 'Nomor WA kurang digit. Contoh: 081234567890');
     pel = wa ? DB.list('pelanggan').find(p => p.wa === wa) : null;
     if (!pel) pel = DB.put('pelanggan', { id: uid('pel'), nama: T.baru.nama.trim(), wa, visits: 0, lastVisit: null, kapCount: {}, createdAt: nowISO() });
   }
@@ -633,7 +697,7 @@ function saveTx(T) {
   if (pel) { pel.visits = (pel.visits || 0) + 1; pel.lastVisit = tgl; pel.kapCount = pel.kapCount || {}; pel.kapCount[T.kapster] = (pel.kapCount[T.kapster] || 0) + 1; DB.put('pelanggan', pel); }
   render();
   let next = '';
-  const sh = openSheet(`<div class="hd"><h1>Tersimpan ✓</h1></div>
+  const sh = openSheet(`<div class="hd"><h1>Tersimpan<span class="ok-ic">${ICON.check}</span></h1></div>
     <div class="card kv"><div><span>Nota</span><b>${tx.nota}</b></div><div><span>${esc(tx.layanan)}</span><b>${rp(tx.harga)}</b></div>${tx.diskon ? `<div><span>Promo (${esc(tx.ketPromo)})</span><b>−${rp(tx.diskon)}</b></div>` : ''}<div class="strong"><span>Total · ${tx.bayar}</span><span>${rp(tx.total)}</span></div></div>
     ${tx.wa ? `<a class="btn wa" id="waS" href="${waLink(tx.wa, strukText(tx))}" target="_blank" rel="noopener">Kirim struk ke WA ${esc(tx.pelanggan)}</a>` : `<div class="hint">Struk WA tidak bisa dikirim karena nomor WA pelanggan tidak diisi.</div>`}
     <div class="card sec lock"><b>Siapa yang pegang kasir sekarang?</b>
@@ -670,7 +734,7 @@ function strukText(t) {
 
 /* ---------- detail / edit / batal ---------- */
 function openTxDetail(t) {
-  const sh = openSheet(`<div class="hd"><div><h2>${t.nota} · ${tjam(t)}</h2><h1>${esc(t.layanan)}</h1></div><button class="x" id="cx">×</button></div>
+  const sh = openSheet(`<div class="hd"><div><h2>${t.nota} · ${tjam(t)}</h2><h1>${esc(t.layanan)}</h1></div><button class="x" id="cx" aria-label="Tutup">${ICON.x}</button></div>
     ${t.batal ? `<div class="card" style="border-color:#e7c6c0"><b style="color:var(--bad)">Dibatalkan</b><div class="small muted">Alasan: ${esc(t.batalAlasan)} · ${esc(t.batalOleh)} ${jam(t.batalAt)}</div></div>` : ''}
     <div class="card kv">
       <div><span>Kapster</span><b>${esc(t.kapster)}</b></div><div><span>Kasir</span><b>${esc(t.kasir)}</b></div>
@@ -698,7 +762,7 @@ function editTx(t) {
   const E = { kapster: t.kapster, bayar: t.bayar };
   const sh = openSheet('<div id="eb"></div>');
   const draw = () => {
-    sh.querySelector('#eb').innerHTML = `<div class="sec"><div class="hd"><h1>Ubah ${t.nota}</h1><button class="x" id="cx">×</button></div>
+    sh.querySelector('#eb').innerHTML = `<div class="sec"><div class="hd"><h1>Ubah ${t.nota}</h1><button class="x" id="cx" aria-label="Tutup">${ICON.x}</button></div>
       <label class="f">Kapster</label>${kasirChips(E.kapster, 'ekap')}
       <label class="f">Pembayaran</label><div class="seg"><button data-b="Tunai" class="${E.bayar === 'Tunai' ? 'sel' : ''}">Tunai</button><button data-b="QRIS" class="${E.bayar === 'QRIS' ? 'sel' : ''}">QRIS</button></div>
       <div class="hint">Untuk salah layanan atau harga, batalkan transaksi ini lalu input ulang.</div>
@@ -745,15 +809,15 @@ function vPengeluaran() {
   moneyInput($('#pn'));
   $('#pSave').onclick = () => {
     const n = parseNum($('#pn').value), k = $('#pk').value.trim();
-    if (!n) return toast('Isi nominalnya');
-    if (!k) return toast('Isi keterangannya');
+    if (!n) return fieldErr('#pn', 'Isi jumlah uang yang keluar dari laci');
+    if (!k) return fieldErr('#pk', 'Tulis untuk apa uangnya, mis. Beli sabun');
     DB.put('pengeluaran', { id: uid('pg'), tgl, at: nowISO(), kategori: kat, ket: k, nominal: n, kasir: S.kasir || 'Owner', batal: false, log: [] }, tgl);
     toast('Pengeluaran tersimpan'); render();
   };
 }
 function editPg(p) {
   let kat = p.kategori;
-  const sh = openSheet(`<div class="hd"><h1>Ubah pengeluaran</h1><button class="x" id="cx">×</button></div>
+  const sh = openSheet(`<div class="hd"><h1>Ubah pengeluaran</h1><button class="x" id="cx" aria-label="Tutup">${ICON.x}</button></div>
     ${p.batal ? `<div class="card"><b style="color:var(--bad)">Dibatalkan</b><div class="small muted">${esc(p.batalAlasan || '')}</div></div>` : kasLocked(p.tgl) ? `<div class="card kv"><div><span>${esc(p.ket)} (${esc(p.kategori)})</span><b>${rp(p.nominal)}</b></div></div><div class="hint">Kas sudah ditutup, jadi pengeluaran ini tidak bisa diubah. Buka kembali kas di menu Tutup Kas kalau perlu koreksi.</div>` : `
     <div class="chips" id="ekat">${KAT_PG.map(k => `<button class="chip ${k === kat ? 'sel' : ''}" data-k="${k}">${k}</button>`).join('')}</div>
     <label class="f">Keterangan<input id="ek" class="in" value="${esc(p.ket)}"></label>
@@ -766,7 +830,8 @@ function editPg(p) {
   sh.querySelectorAll('#ekat .chip').forEach(c => c.onclick = () => { kat = c.dataset.k; sh.querySelectorAll('#ekat .chip').forEach(x => x.classList.toggle('sel', x === c)); });
   sh.querySelector('#ok').onclick = () => {
     const n = parseNum(sh.querySelector('#en').value), k = sh.querySelector('#ek').value.trim(), ch = [];
-    if (!n || !k) return toast('Keterangan dan nominal wajib diisi');
+    if (!k) return fieldErr(sh.querySelector('#ek'), 'Tulis untuk apa uangnya, mis. Beli sabun');
+    if (!n) return fieldErr(sh.querySelector('#en'), 'Isi jumlah uang yang keluar dari laci');
     if (kat !== p.kategori) ch.push('kategori ' + p.kategori + '→' + kat);
     if (k !== p.ket) ch.push('ket "' + p.ket + '"→"' + k + '"');
     if (n !== p.nominal) ch.push('nominal ' + rp(p.nominal) + '→' + rp(n));
@@ -798,7 +863,7 @@ function vPelanggan() {
   rows = rows.slice().sort((a, b) => S.pelFilter === 'lama' ? (a.lastVisit || '').localeCompare(b.lastVisit || '') : (b.lastVisit || '').localeCompare(a.lastVisit || ''));
   m.innerHTML = `
     <div class="row between"><h1>Pelanggan</h1><button class="btn sm" id="addP">+ Tambah</button></div>
-    <div class="seg"><button data-f="semua" class="${S.pelFilter === 'semua' ? 'sel' : ''}">Semua (${all.length})</button><button data-f="lama" class="${S.pelFilter === 'lama' ? 'sel' : ''}">Lama tak datang ${lama.length ? `<span class="badge">${lama.length}</span>` : ''}</button></div>
+    <div class="seg"><button data-f="semua" class="${S.pelFilter === 'semua' ? 'sel' : ''}">Semua (${all.length})</button><button data-f="lama" class="${S.pelFilter === 'lama' ? 'sel' : ''}">Lama tak datang ${lama.length ? `<span class="badge">· ${lama.length}</span>` : ''}</button></div>
     <input id="pq" class="in" placeholder="Cari nama atau nomor" value="${esc(S.pelQ)}">
     ${S.pelFilter === 'lama' ? `<div class="hint">Pelanggan yang terakhir datang ${lim} hari lalu atau lebih. Tekan tombol WA untuk kirim pengingat satu per satu.</div>` : ''}
     <div class="list">${rows.length ? rows.slice(0, 200).map(p => { const i = pelInfo(p); return `
@@ -826,7 +891,7 @@ function reminderText(p) {
   return fill(ST().tplReminder, { ...tplVars(), nama: p.nama.split(' ')[0], lama: lamaText(d), hari: d, minggu: Math.floor(d / 7), tanggal: p.lastVisit ? fmtTglS(p.lastVisit) : '-' });
 }
 function editPel(p) {
-  const sh = openSheet(`<div class="hd"><h1>${p ? 'Data pelanggan' : 'Pelanggan baru'}</h1><button class="x" id="cx">×</button></div>
+  const sh = openSheet(`<div class="hd"><h1>${p ? 'Data pelanggan' : 'Pelanggan baru'}</h1><button class="x" id="cx" aria-label="Tutup">${ICON.x}</button></div>
     <label class="f">Nama<input id="pn" class="in" value="${esc(p?.nama || '')}"></label>
     <label class="f">No WA<input id="pw" class="in" inputmode="tel" placeholder="08…" value="${esc(showWA(p?.wa))}"></label>
     ${p ? `<div class="hint">${p.visits || 0}× datang · terakhir ${p.lastVisit ? fmtTglS(p.lastVisit) : '-'}${p.lastReminder ? ' · pengingat terakhir ' + fmtTglS(p.lastReminder) : ''}</div>` : ''}
@@ -834,10 +899,10 @@ function editPel(p) {
   sh.querySelector('#cx').onclick = closeSheet;
   sh.querySelector('#ok').onclick = () => {
     const nama = sh.querySelector('#pn').value.trim(), wa = normWA(sh.querySelector('#pw').value);
-    if (!nama) return toast('Nama wajib diisi');
-    if (sh.querySelector('#pw').value && wa.length < 10) return toast('Nomor WA belum lengkap');
+    if (!nama) return fieldErr(sh.querySelector('#pn'), 'Isi nama pelanggan');
+    if (sh.querySelector('#pw').value && wa.length < 10) return fieldErr(sh.querySelector('#pw'), 'Nomor WA kurang digit. Contoh: 081234567890');
     const dup = wa && DB.list('pelanggan').find(x => x.wa === wa && x.id !== p?.id);
-    if (dup) return toast('Nomor ini sudah dipakai ' + dup.nama);
+    if (dup) return fieldErr(sh.querySelector('#pw'), 'Nomor ini sudah dipakai ' + dup.nama + '. Cari namanya di daftar pelanggan');
     if (p) { p.nama = nama; p.wa = wa; DB.put('pelanggan', p); }
     else DB.put('pelanggan', { id: uid('pel'), nama, wa, visits: 0, lastVisit: null, kapCount: {}, createdAt: nowISO() });
     closeSheet(); render(); toast('Tersimpan');
@@ -905,12 +970,12 @@ function vTutup() {
   F.addEventListener('input', upd); Se.addEventListener('input', upd); bindDateBar();
   const pad_ = sigPad($('#sig')); $('#sigClr').onclick = pad_.clear;
   $('#tutupBtn').onclick = async () => {
-    if (!F.value) return toast('Isi uang fisik di laci');
+    if (!F.value) return fieldErr(F, 'Hitung uang di laci lalu isi jumlahnya. Kalau kosong, isi 0');
     const f = parseNum(F.value), s = parseNum(Se.value);
-    if (s > f) return toast('Setoran melebihi uang fisik');
-    if (pad_.empty()) return toast('Tanda tangan dulu');
+    if (s > f) return fieldErr(Se, 'Setoran lebih besar dari uang di laci (' + rp(f) + '). Kurangi setorannya');
+    if (pad_.empty()) return fieldErr($('#sig'), 'Gores tanda tangan di kotak ini dengan jari');
     const sel = f - D.seharusnya;
-    if (sel !== 0 && !$('#cat').value.trim()) return toast('Ada selisih, isi catatannya');
+    if (sel !== 0 && !$('#cat').value.trim()) return fieldErr($('#cat'), 'Ada selisih ' + rp(Math.abs(sel)) + '. Tulis alasannya di sini');
     const ok = await ask({ title: 'Tutup kas sekarang?', body: `Kas seharusnya ${rp(D.seharusnya)}, fisik ${rp(f)}, setor ${rp(s)}.`, ok: 'Tutup Kas' });
     if (!ok) return;
     const k = D.kas;
@@ -936,7 +1001,7 @@ function cashCard(D, T) {
       <div><span>Modal awal (buka kas)</span><b>${rp(D.modal)}</b></div>
       <div><span>+ Pemasukan tunai</span><b>${rp(D.tunai)}</b></div>
       <div><span>− Pengeluaran</span><b>${rp(D.totalPg)}</b></div>
-      <div class="strong"><span>Seharusnya ada di laci</span><span>${rp(D.seharusnya)}</span></div>
+      <div class="laci"><span>Seharusnya ada di laci</span><span>${rp(D.seharusnya)}</span></div>
       ${T ? `<div><span>Uang fisik dihitung kasir</span><b>${rp(T.fisik)}</b></div>
       <div class="strong"><span>Selisih</span><span style="color:${T.selisih ? 'var(--bad)' : 'var(--ok)'}">${T.selisih > 0 ? '+' : ''}${rp(T.selisih)}</span></div>
       <div><span>Disetor ke owner</span><b>${rp(T.setor)}</b></div><div><span>Sisa di laci (modal besok)</span><b>${rp(T.sisa)}</b></div>` : ''}
@@ -961,7 +1026,7 @@ function sigPad(c) {
 /* ============================================================
    LAPORAN HARIAN (gambar JPEG)
    ============================================================ */
-const C = { ink: '#1b1916', gold: '#a8895a', gold2: '#c9ad7c', cream: '#f3eee1', paper: '#fbf8f0', line: '#e2d9c6', muted: '#7c7365', bad: '#b4483b', ok: '#3f7a52', qris: '#3b5f8a' };
+const C = { ink: '#1b1916', goldInk: '#7a5c2e', gold: '#a8895a', gold2: '#c9ad7c', cream: '#f3eee1', paper: '#fbf8f0', line: '#e2d9c6', muted: '#7c7365', bad: '#b4483b', ok: '#3f7a52', qris: '#3b5f8a' };
 let logoImg = null;
 function loadLogo() { return new Promise(r => { if (logoImg) return r(logoImg); const i = new Image(); i.onload = () => { logoImg = i; r(i); }; i.onerror = () => r(null); i.src = LOGO; }); }
 function loadImg(src) { return new Promise(r => { if (!src) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; }); }
@@ -981,7 +1046,7 @@ async function renderDailyCanvas(tgl) {
   F(800, 48); txt(s.toko, 270, 150, { c: C.cream });
   F(500, 26); txt(fmtTgl(tgl), 270, 196, { c: '#d9cfbd' });
   y = 300;
-  const sec = t => { F(600, 24, 'Josefin Sans'); txt(t.toUpperCase(), P, y, { c: C.gold }); y += 16; x.fillStyle = C.line; x.fillRect(P, y, W - 2 * P, 2); y += 46; };
+  const sec = t => { F(600, 26, 'Josefin Sans'); txt(t, P, y, { c: C.goldInk }); y += 16; x.fillStyle = C.line; x.fillRect(P, y, W - 2 * P, 2); y += 46; };
   const kv = (k, v, { bold = false, c = C.ink, sz = 30 } = {}) => { F(bold ? 800 : 500, sz); txt(k, P, y, { c: bold ? C.ink : '#4a443b' }); F(bold ? 800 : 700, sz); txt(v, W - P, y, { a: 'right', c }); y += sz + 22; };
   // kpi
   const box = (X, w, lab, val, dark) => { x.fillStyle = dark ? C.ink : C.paper; x.fillRect(X, y, w, 150); if (!dark) { x.strokeStyle = C.line; x.lineWidth = 2; x.strokeRect(X, y, w, 150); } F(600, 22, 'Josefin Sans'); txt(lab.toUpperCase(), X + 26, y + 48, { c: dark ? C.gold2 : C.muted }); F(800, 44); txt(val, X + 26, y + 112, { c: dark ? C.cream : C.ink }); };
@@ -1050,10 +1115,10 @@ async function shareBlob(blob, name, title) {
   setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('File diunduh: ' + name);
 }
 async function showReport(tgl) {
-  const sh = openSheet(`<div class="hd"><h1>Laporan ${fmtTglS(tgl)}</h1><button class="x" id="cx">×</button></div><div class="hint">Menyiapkan laporan…</div>`);
+  const sh = openSheet(`<div class="hd"><h1>Laporan ${fmtTglS(tgl)}</h1><button class="x" id="cx" aria-label="Tutup">${ICON.x}</button></div><div class="hint">Menyiapkan laporan…</div>`);
   sh.querySelector('#cx').onclick = closeSheet;
   const cv = await renderDailyCanvas(tgl), url = cv.toDataURL('image/jpeg', .9);
-  sh.innerHTML = `<div class="grab"></div><div class="hd"><h1>Laporan ${fmtTglS(tgl)}</h1><button class="x" id="cx">×</button></div>
+  sh.innerHTML = `<div class="grab"></div><div class="hd"><h1>Laporan ${fmtTglS(tgl)}</h1><button class="x" id="cx" aria-label="Tutup">${ICON.x}</button></div>
     <button class="btn gold" id="sh">Bagikan PDF ke WhatsApp</button><img class="report-img" src="${url}" alt="Laporan harian">`;
   sh.querySelector('#cx').onclick = closeSheet;
   sh.querySelector('#sh').onclick = async () => {
@@ -1075,7 +1140,7 @@ async function showReport(tgl) {
    ============================================================ */
 function vLaporan() {
   const m = $('#main'), tabs = [['harian', 'Harian'], ['bulanan', 'Bulanan']];
-  m.innerHTML = `<div class="row between"><h1>Laporan</h1><button class="btn sm ghost" id="refresh">↻ Muat ulang</button></div>
+  m.innerHTML = `<div class="row between"><h1>Laporan</h1><button class="btn sm ghost" id="refresh">${ICON.refresh} Muat ulang</button></div>
     <div class="seg">${tabs.map(([k, l]) => `<button data-o="${k}" class="${S.lapTab === k ? 'sel' : ''}">${l}</button>`).join('')}</div><div id="osub" class="sec"></div>`;
   m.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { S.lapTab = b.dataset.o; render(); });
   $('#refresh').onclick = async () => { toast('Memuat data terbaru…'); await DB.pull(); render(); };
@@ -1217,10 +1282,10 @@ async function oBulanan(el) {
   const ym = S.repMonth, pv = prevYM(ym);
   try { await DB.loadRange(monthRange(pv).from, monthRange(ym).to); } catch (e) { toast('Gagal memuat sebagian data'); }
   const M = monthStats(ym), P = monthStats(pv), body = $('#mbody'); if (!body) return;
-  const delta = (a, b) => b ? `<span class="d" style="color:${a >= b ? 'var(--ok)' : 'var(--bad)'}">${a >= b ? '▲' : '▼'} ${Math.abs(Math.round((a - b) / b * 100))}% vs ${BULAN[+pv.slice(5) - 1].slice(0, 3)}</span>` : '<span class="d muted">belum ada data bulan lalu</span>';
+  const delta = (a, b) => b ? `<span class="d" style="color:${a >= b ? 'var(--ok)' : 'var(--bad)'}">${a >= b ? ICON.up : ICON.down} ${Math.abs(Math.round((a - b) / b * 100))}% vs ${BULAN[+pv.slice(5) - 1].slice(0, 3)}</span>` : '<span class="d muted">belum ada data bulan lalu</span>';
   const charts = monthCharts(M);
   body.innerHTML = `
-    <div class="grid2"><button class="btn gold" id="pdf">Export PDF</button><button class="btn" id="xls">Export Excel</button></div>
+    <div class="grid2"><button class="btn gold" id="pdf">Export PDF</button><button class="btn ghost" id="xls">Export Excel</button></div>
     <div class="stats">
       <div class="stat hero"><span>Pendapatan kotor ${fmtBln(ym)}</span><b>${rp(M.total)}</b>${delta(M.total, P.total)}</div>
       <div class="stat"><span>Pelanggan</span><b>${M.ok.length}</b>${delta(M.ok.length, P.ok.length)}</div>
@@ -1253,7 +1318,7 @@ async function exportPDF(M, P) {
     if (note) { x.fillStyle = C.muted; x.font = '600 20px Manrope, sans-serif'; x.textAlign = 'left'; x.fillText(note, 40, H - 28); }
     fn(x); slides.push(c); };
   const big = (x, X, Y, w, lab, val, sub, dark) => { x.fillStyle = dark ? C.ink : C.paper; x.fillRect(X, Y, w, 150); x.strokeStyle = C.line; x.lineWidth = 2; if (!dark) x.strokeRect(X, Y, w, 150); x.textAlign = 'left'; x.fillStyle = dark ? C.gold2 : C.muted; x.font = '600 17px "Josefin Sans", sans-serif'; x.fillText(lab.toUpperCase(), X + 24, Y + 40); x.fillStyle = dark ? C.cream : C.ink; x.font = '800 38px Manrope, sans-serif'; x.fillText(val, X + 24, Y + 92); if (sub) { x.fillStyle = dark ? '#d9cfbd' : C.muted; x.font = '500 17px Manrope, sans-serif'; x.fillText(sub, X + 24, Y + 128); } };
-  const pct = (a, b) => b ? (a >= b ? '▲ ' : '▼ ') + Math.abs(Math.round((a - b) / b * 100)) + '% vs bulan lalu' : 'bulan lalu belum ada data';
+  const pct = (a, b) => b ? (a >= b ? '+' : '−') + Math.abs(Math.round((a - b) / b * 100)) + '% vs bulan lalu' : 'bulan lalu belum ada data';
   mk(null, x => { x.fillStyle = C.ink; x.fillRect(0, 0, W, H); if (logo) { const lh = 330; x.drawImage(logo, (W - lh * logo.width / logo.height) / 2, 70, lh * logo.width / logo.height, lh); }
     x.textAlign = 'center'; x.fillStyle = C.gold2; x.font = '600 26px "Josefin Sans", sans-serif'; x.fillText('LAPORAN BULANAN', W / 2, 470); x.fillStyle = C.cream; x.font = '800 60px Manrope, sans-serif'; x.fillText(fmtBln(M.ym), W / 2, 545); x.fillStyle = '#a39886'; x.font = '500 22px Manrope, sans-serif'; x.fillText(s.alamat, W / 2, 600); });
   mk('Ringkasan', x => { const w = (W - 80 - 48) / 3;
@@ -1288,7 +1353,7 @@ function oLog(el) {
   for (const k of DB.list('kas')) { for (const l of k.log || []) ev.push({ ...l, ref: 'Kas ' + fmtTglS(k.tgl) }); if (k.tutup?.selisih) ev.push({ at: k.tutup.at, oleh: k.tutup.kasir, aksi: 'Selisih kas', detail: rp(k.tutup.selisih) + (k.tutup.catatan ? ' · ' + k.tutup.catatan : ''), ref: 'Tutup kas ' + fmtTglS(k.tgl) }); }
   ev.sort((a, b) => b.at.localeCompare(a.at));
   el.innerHTML = `<div class="hint">Pembatalan, perubahan, buka ulang kas, dan selisih kas selama ${CACHE_DAYS} hari terakhir.</div>
-    <div class="list">${ev.length ? ev.slice(0, 150).map(e => `<div class="item"><div class="main"><div class="t">${esc(e.aksi)} · ${esc(e.ref)}</div><div class="s" style="white-space:normal">${esc(e.detail || '')}</div><div class="s">${esc(e.oleh)} · ${fmtTglS(e.at.slice(0, 10))} ${jam(e.at)}</div></div>${e.aksi === 'Batal' || e.aksi === 'Selisih kas' ? '<span class="tag void">!</span>' : ''}</div>`).join('') : '<div class="empty">Belum ada perubahan tercatat. Bagus.</div>'}</div>`;
+    <div class="list">${ev.length ? ev.slice(0, 150).map(e => `<div class="item"><div class="main"><div class="t">${esc(e.aksi)} · ${esc(e.ref)}</div><div class="s" style="white-space:normal">${esc(e.detail || '')}</div><div class="s">${esc(e.oleh)} · ${fmtTglS(e.at.slice(0, 10))} ${jam(e.at)}</div></div>${e.aksi === 'Batal' || e.aksi === 'Selisih kas' ? '<span class="tag void" title="Perlu dicek">Cek</span>' : ''}</div>`).join('') : '<div class="empty">Belum ada perubahan tercatat. Bagus.</div>'}</div>`;
 }
 
 /* ---------- pengaturan ---------- */
@@ -1333,13 +1398,13 @@ function oAtur(el) {
   el.querySelectorAll('[data-kap]').forEach(b => b.onclick = () => { const k = DB.get(b.dataset.kap); k.aktif = !k.aktif; DB.put('kapster', k); render(); });
   $('#addK').onclick = async () => { await tambahKapster(); render(); };
   el.querySelectorAll('[data-s]').forEach(i => i.onchange = () => { const st = ST(); st[i.dataset.s] = i.dataset.s === 'reminderDays' ? (parseNum(i.value) || 28) : i.value; DB.put('settings', st); toast('Pengaturan disimpan'); if (i.dataset.s === 'toko') { shell(); render(); } });
-  $('#savePw').onclick = () => { const v = $('#np').value; if (v.length < 4) return toast('Minimal 4 karakter'); const st = ST(); st.ownerPass = v; DB.put('settings', st); $('#np').value = ''; toast('Password diganti'); };
+  $('#savePw').onclick = () => { const v = $('#np').value; if (v.length < 4) return fieldErr('#np', 'Password minimal 4 karakter'); const st = ST(); st.ownerPass = v; DB.put('settings', st); $('#np').value = ''; toast('Password diganti'); };
   $('#saveC').onclick = async () => {
     DB.cfg = { url: $('#cu').value.trim(), key: $('#ck').value.trim() }; lsSet('nb_cfg', DB.cfg);
     if (!DB.online()) { DB.status = 'local'; setStatus(); return render(); }
     for (const [id, d] of Object.entries(DB.docs)) DB.pending[id] = d;   // kirim semua data lokal
     toast('Menyambungkan…'); await DB.pull(); await DB.flush(); render();
-    toast(DB.status === 'on' ? 'Tersambung ✓' : 'Gagal tersambung. Cek URL & key.');
+    toast(DB.status === 'on' ? 'Tersambung' : 'Gagal tersambung. Cek URL & key.');
   };
 }
 
@@ -1410,7 +1475,7 @@ async function resetData(scope) {
   lsSet('nb_resetSeen', at);
   if (total) { DB.put('settings', { ...DEF_SETTINGS }); DEF_LAYANAN.forEach(l => DB.put('layanan', { ...l })); S.kasir = ''; lsSet('nb_kasir', ''); S.owner = false; ssSet('nb_owner', '0'); }
   S.date = today(); S.tab = 'kasir'; shell(); render();
-  toast(total ? 'Reset total selesai' : 'Data transaksi direset. Mulai dari nol!', 3000);
+  toast(total ? 'Reset total selesai' : 'Data transaksi direset', 3000);
 }
 function wipeLocal(cols, before) {
   for (const [id, d] of Object.entries(DB.docs)) {
