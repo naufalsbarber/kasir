@@ -26,8 +26,10 @@
   --f-display:"Josefin Sans","Futura","Century Gothic",sans-serif;
   --f-body:"Manrope","Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(0.22,1,0.36,1);
+  --foto-suasana:linear-gradient(to top,rgba(27,25,22,.94),rgba(27,25,22,.7) 45%,rgba(27,25,22,.35)),url("img/suasana.webp") center/cover no-repeat,var(--ink);
   color-scheme:light;
 }
+@media (prefers-reduced-transparency:reduce){:root{--foto-suasana:var(--ink)}}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent}
@@ -114,6 +116,10 @@ input.big{font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
 .chip{padding:8px 16px;min-height:40px;border-radius:10px;border:1px solid var(--line2);background:#fff;font-weight:500;font-size:14px;transition:background-color 150ms var(--ease),border-color 150ms var(--ease),color 150ms var(--ease)}
 .chip:hover{border-color:var(--gold-ink)}
 .chip.sel{background:var(--ink);color:var(--cream);border-color:var(--ink);font-weight:600}
+.chip.kap{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 4px 6px}
+.ava{position:relative;flex:none;width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--gold-ink);color:var(--paper);font-size:12px;font-weight:600;line-height:1}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.latar-kas{position:fixed;inset:0;z-index:-1;background:var(--foto-suasana)}
 .chip.add{border-style:dashed;color:var(--muted);background:transparent}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--raised);border-radius:12px;padding:4px;gap:4px}
 .seg button{border:0;background:transparent;padding:10px 8px;min-height:44px;border-radius:8px;font-weight:500;font-size:15px;color:var(--muted);transition:background-color 150ms var(--ease),color 150ms var(--ease)}
@@ -554,9 +560,15 @@ function txRow(t) {
     <div class="v">${rp(t.total)}</div></button>`;
 }
 
+/* Foto kapster: img/kapster/<nama huruf kecil tanpa spasi>.webp. File tidak ada = inisial. */
+const fotoGagal = new Set();
+function avatar(nama) {
+  const f = nama.toLowerCase().replace(/[^a-z0-9]/g, ''), ini = nama.trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+  return `<span class="ava"><span aria-hidden="true">${esc(ini)}</span>${!f || fotoGagal.has(f) ? '' : `<img src="img/kapster/${f}.webp" alt="Foto ${esc(nama)}" width="32" height="32" loading="lazy" decoding="async" onerror="fotoGagal.add('${f}');this.remove()">`}</span>`;
+}
 function kasirChips(sel, id = 'kchips', noAdd = false) {
   const ks = kapsterAktif();
-  return `<div class="chips" id="${id}">${ks.map(k => `<button class="chip ${k.nama === sel ? 'sel' : ''}" data-k="${esc(k.nama)}">${esc(k.nama)}</button>`).join('')}${noAdd ? '' : '<button class="chip add" data-add="1">+ Tambah nama</button>'}</div>`;
+  return `<div class="chips" id="${id}">${ks.map(k => `<button class="chip kap ${k.nama === sel ? 'sel' : ''}" data-k="${esc(k.nama)}">${avatar(k.nama)}${esc(k.nama)}</button>`).join('')}${noAdd ? '' : '<button class="chip add" data-add="1">+ Tambah nama</button>'}</div>`;
 }
 async function tambahKapster() {
   const n = await ask({ title: 'Tambah kapster', input: { label: 'Nama', ph: 'mis. Reza', required: 'Isi namanya dulu' }, ok: 'Simpan' });
@@ -579,10 +591,11 @@ function vBukaKas(m) {
   let sel = S.kasir;
   const draw = () => {
     m.innerHTML = `
+    <div class="latar-kas" aria-hidden="true"></div>
     ${dateBar()}
     <div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:6px">
       <img src="${LOGO}" alt="${esc(ST().toko)}" style="width:150px;max-width:50%;filter:drop-shadow(0 6px 14px rgba(40,30,15,.25))">
-      <div style="font-family:var(--f-display);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold)">${esc(ST().tagline)}</div>
+      <div style="font-family:var(--f-display);letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold2);background:var(--ink);padding:4px 10px;border-radius:6px">${esc(ST().tagline)}</div>
     </div>
     <div class="card sec">
       <h1>Buka Kas</h1>
@@ -1504,7 +1517,7 @@ function applyRemoteReset() {   // HP lain yang ikut tersambung ikut bersih sete
 const MASUK = (() => {
   const C = {
     kunci: 'nb_akun', nama: "Naufal's Barber", wajib: false,
-    latar: '#1b1916', warna: '#704524', fokus: '#c98a55', logo: () => LOGO,
+    latar: 'var(--foto-suasana)', warna: '#704524', fokus: '#c98a55', logo: () => LOGO,
     sambungan: () => (typeof DB !== 'undefined' && DB.cfg.url ? DB.cfg : { url: SUPABASE_URL, key: SUPABASE_KEY }),
     antre: () => Object.keys(DB.pending).length, sesudah: () => DB.pull()
   };
